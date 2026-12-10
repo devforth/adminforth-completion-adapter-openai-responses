@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@langchain/openai':
-        specifier: 1.6.3
-        version: 1.6.3(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(undici@7.30.3)
+        specifier: 1.8.6
+        version: 1.8.6(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(undici@7.30.3)
       openai:
         specifier: ^7.68.0
         version: 7.68.0(undici@7.30.3)(zod@4.6.7)
@@ -19,14 +19,14 @@ importers:
         version: 1.0.22
     devDependencies:
       '@langchain/core':
-        specifier: 1.2.20
-        version: 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+        specifier: 1.5.1
+        version: 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
       adminforth:
         specifier: ^4.28.3
         version: 4.28.3(@types/node@25.6.0)(express@4.22.1(supports-color@7.2.0))
       langchain:
-        specifier: 1.3.3
-        version: 1.3.3(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+        specifier: 1.6.9
+        version: 1.6.9(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
       semantic-release:
         specifier: ^25.0.9
         version: 25.0.9(supports-color@7.2.0)(typescript@7.0.2)
@@ -217,52 +217,43 @@ packages:
       '@types/node':
         optional: true
 
-  '@langchain/core@1.2.20':
-    resolution: {integrity: sha512-0Nzh4/2On0MWFWbWRK7tDdMmSmD2Z/gt9+XoEQMPrV74Fpdf8r6grqEZNW6BkeqwY+KwKn+aFhatm4sK/yLldQ==}
+  '@langchain/core@1.5.1':
+    resolution: {integrity: sha512-vPtTZGYxzpJBDJ4BHkPJZpC4+ceAFl+Fs1YCXy2VQiUsPRvNEJmXIE/sJLza5MroKRltPLMfJ/qIsSPHqUBr1w==}
     engines: {node: '>=20'}
 
-  '@langchain/langgraph-checkpoint@1.0.1':
-    resolution: {integrity: sha512-HM0cJLRpIsSlWBQ/xuDC67l52SqZ62Bh2Y61DX+Xorqwoh5e1KxYvfCD7GnSTbWWhjBOutvnR0vPhu4orFkZfw==}
+  '@langchain/langgraph-checkpoint@1.2.3':
+    resolution: {integrity: sha512-7pjMUAA23SgENm4kyrPACmvjh+hVb/dT9nutYlCWEErhZTPbBZe0KWcuAA62ZU+Xqopu7r/wDNxGjRXCrpYFVA==}
     engines: {node: '>=18'}
     peerDependencies:
-      '@langchain/core': ^1.0.1
+      '@langchain/core': ^1.1.48
 
-  '@langchain/langgraph-sdk@1.8.9':
-    resolution: {integrity: sha512-vpz90auS4iFTNy2X/CFexOEoeFSvaK+MyI7iSmzYs9gGcfzwRjWUJ4MWsuc5ZNRecLStwho0PExVXRgGOXtcRw==}
+  '@langchain/langgraph-sdk@1.17.0':
+    resolution: {integrity: sha512-m6fAzU7N5yXyG+9QY3A/92tXiT8KXj2hz2wa0XpC7h6DLg0ynNjaVHeyZPxyAd5ioEw9ylUabreSdE7HrZt5Ag==}
     peerDependencies:
-      '@langchain/core': ^1.1.16
+      '@langchain/core': ^1.3.2
       react: ^18 || ^19
       react-dom: ^18 || ^19
-      svelte: ^4.0.0 || ^5.0.0
-      vue: ^3.0.0
     peerDependenciesMeta:
-      '@langchain/core':
-        optional: true
       react:
         optional: true
       react-dom:
         optional: true
-      svelte:
-        optional: true
-      vue:
-        optional: true
 
-  '@langchain/langgraph@1.2.9':
-    resolution: {integrity: sha512-3c7BtGycHC2v9p6w/Hv8L7kEl1YnZYOQTDJtmAp3knk6JOedO7d2bYP3y0SRyhv5orUEGf/KGvx8ZsB/ideP7g==}
+  '@langchain/langgraph@1.7.7':
+    resolution: {integrity: sha512-Ld4LddzssjOSQ5YCccRpToj220fY5OftDa/NRTgZpcJD+8OC5KN3hcy1E5/oZgO9CemH6SHB1Ni5HQGIeX2m1Q==}
     engines: {node: '>=18'}
     peerDependencies:
-      '@langchain/core': ^1.1.40
+      '@langchain/core': ^1.3.4
       zod: ^3.25.32 || ^4.2.0
-      zod-to-json-schema: ^3.x
-    peerDependenciesMeta:
-      zod-to-json-schema:
-        optional: true
 
-  '@langchain/openai@1.6.3':
-    resolution: {integrity: sha512-vioA4Si8bIAczcsmrfV8C8KZ3QozAz2yiuTZSgR57WsjuDsuF2dzZ4tx/jTEEtyOrFzfKXnSYi32QsNz8Mah9w==}
+  '@langchain/openai@1.8.6':
+    resolution: {integrity: sha512-Z1/UuKzrTF4F2gSDSjembR0+LT+UtRF1wnaEf6w0cGyfNwhpcZs59lN8txHf76UcsVnvm7FAf0ym0KltmPy8mg==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@langchain/core': ^1.2.20
+      '@langchain/core': ^1.5.1
+
+  '@langchain/protocol@0.0.21':
+    resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
   '@octokit/auth-token@6.0.0':
     resolution: {integrity: sha512-P4YJBPdPSpWTQ1NU4XYdvHvXJJDxM6YwpS0FZHRgP7YFkdVxsWcpWGy/NVqlAA7PcPCnMacXlRm1y2PFZRWL/w==}
@@ -1357,11 +1348,11 @@ packages:
   jws@4.0.1:
     resolution: {integrity: sha512-EKI/M/yqPncGUUh44xz0PxSidXFr/+r0pA70+gIYhjv+et7yxM+s29Y+VGDkovRofQem0fs7Uvf4+YmAdyRduA==}
 
-  langchain@1.3.3:
-    resolution: {integrity: sha512-X6RgeeAmr6pve/s7EHPAx2CIyqyDWt//VBp9Sd8k2Bpr+p/NWFGAg+WoeknAbwUaDMWgSn2OLM8kGPdPQr+MRw==}
+  langchain@1.6.9:
+    resolution: {integrity: sha512-1CNFhCU3Tklpiajo3yOIYjjjjz1l2CTkx6AC56XuYyn5lLp1TDPP4lTzRXwJhOMy+dJ+H4ybSGVYeHx+h5Icgg==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@langchain/core': ^1.1.40
+      '@langchain/core': ^1.5.1
 
   langsmith@0.11.3:
     resolution: {integrity: sha512-PKvl+msl8gj1qWBgHyfm76H/y6AcIUwhbW013jAHdFQTIuFmGk/2Ns3YTIlnOQT31EFRU+xVDbVGcBlbNQDFTQ==}
@@ -2427,19 +2418,6 @@ packages:
     resolution: {integrity: sha512-pMZTvIkT1d+TFGvDOqodOclx0QWkkgi6Tdoa8gC8ffGAAqz9pzPTZWAybbsHHoED/ztMtkv/VoYTYyShUn81hA==}
     engines: {node: '>= 0.4.0'}
 
-  uuid@10.0.0:
-    resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
-    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
-    hasBin: true
-
-  uuid@11.1.1:
-    resolution: {integrity: sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==}
-    hasBin: true
-
-  uuid@13.0.2:
-    resolution: {integrity: sha512-vzi9uRZ926x4XV73S/4qQaTwPXM2JBj6/6lI/byHH1jOpCzb0zDbfytgA9LcN/hzb2l7WQSQnxITOVx5un/wGw==}
-    hasBin: true
-
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
@@ -2717,7 +2695,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 25.6.0
 
-  '@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))':
+  '@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))':
     dependencies:
       '@cfworker/json-schema': 4.1.7
       '@standard-schema/spec': 1.1.0
@@ -2733,37 +2711,33 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.0.1(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))':
     dependencies:
-      '@langchain/core': 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
-      uuid: 10.0.0
+      '@langchain/core': 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
 
-  '@langchain/langgraph-sdk@1.8.9(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))':
+  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))':
     dependencies:
+      '@langchain/core': 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+      '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.1.2
       p-retry: 7.1.1
-      uuid: 13.0.2
-    optionalDependencies:
-      '@langchain/core': 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
 
-  '@langchain/langgraph@1.2.9(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(zod@4.6.7)':
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
-      '@langchain/langgraph-checkpoint': 1.0.1(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
-      '@langchain/langgraph-sdk': 1.8.9(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
+      '@langchain/core': 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
+      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
+      '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
-      uuid: 10.0.0
       zod: 4.6.7
     transitivePeerDependencies:
       - react
       - react-dom
-      - svelte
-      - vue
 
-  '@langchain/openai@1.6.3(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(undici@7.30.3)':
+  '@langchain/openai@1.8.6(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(undici@7.30.3)':
     dependencies:
-      '@langchain/core': 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+      '@langchain/core': 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
       js-tiktoken: 1.0.21
       openai: 7.68.0(undici@7.30.3)(zod@4.6.7)
       zod: 4.6.7
@@ -2774,6 +2748,8 @@ snapshots:
       - google-auth-library
       - undici
       - ws
+
+  '@langchain/protocol@0.0.21': {}
 
   '@octokit/auth-token@6.0.0': {}
 
@@ -3882,13 +3858,12 @@ snapshots:
       jwa: 2.0.1
       safe-buffer: 5.2.1
 
-  langchain@1.3.3(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(openai@7.68.0(undici@7.30.3)(zod@4.6.7)):
+  langchain@1.6.9(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(openai@7.68.0(undici@7.30.3)(zod@4.6.7)):
     dependencies:
-      '@langchain/core': 1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
-      '@langchain/langgraph': 1.2.9(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.0.1(@langchain/core@1.2.20(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
+      '@langchain/core': 1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
+      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.1(openai@7.68.0(undici@7.30.3)(zod@4.6.7)))
       langsmith: 0.11.3(openai@7.68.0(undici@7.30.3)(zod@4.6.7))
-      uuid: 11.1.1
       zod: 4.6.7
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -3897,10 +3872,7 @@ snapshots:
       - openai
       - react
       - react-dom
-      - svelte
-      - vue
       - ws
-      - zod-to-json-schema
 
   langsmith@0.11.3(openai@7.68.0(undici@7.30.3)(zod@4.6.7)):
     dependencies:
@@ -4951,12 +4923,6 @@ snapshots:
   util-deprecate@1.0.2: {}
 
   utils-merge@1.0.1: {}
-
-  uuid@10.0.0: {}
-
-  uuid@11.1.1: {}
-
-  uuid@13.0.2: {}
 
   validate-npm-package-license@3.0.4:
     dependencies:
