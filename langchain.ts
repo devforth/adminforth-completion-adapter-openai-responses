@@ -26,12 +26,6 @@ type ExtraReasoning = NonNullable<
   AdapterOptions["extraRequestBodyParameters"]
 >["reasoning"];
 
-function getAgentReasoningEffort(
-  purpose: AgentModelPurpose,
-): Exclude<ReasoningEffort, "none"> {
-  return purpose === "summary" ? "minimal" : "low";
-}
-
 function buildReasoningConfig(params: {
   reasoning?: ExtraReasoning;
   effort: Exclude<ReasoningEffort, "none"> | ReasoningEffort;
@@ -155,7 +149,7 @@ export function createLangChainAgentSpec(params: {
     supportsStrictToolCalling: false,
     reasoning: buildReasoningConfig({
       reasoning,
-      effort: getAgentReasoningEffort(params.purpose),
+      effort: "low",
       includeSummary: !params.useCompletionApi,
     }),
     modelKwargs: normalizedModelKwargs,
