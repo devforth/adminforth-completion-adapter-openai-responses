@@ -1,4 +1,6 @@
-import { AIMessage } from "@langchain/core/messages";
+import { AIMessage, SystemMessage, type BaseMessage } from "@langchain/core/messages";
+import type { StructuredToolInterface } from "@langchain/core/tools";
+import { convertToOpenAITool } from "@langchain/core/utils/function_calling";
 import { ChatOpenAI } from "@langchain/openai";
 import { createMiddleware } from "langchain";
 import { DEFAULT_MODEL, type AdapterOptions } from "./types.js";
@@ -82,6 +84,20 @@ function getContinuationMessages<T extends { response_metadata?: unknown }>(
   return messages.slice(continuationStartIndex);
 }
 
+function additionalToolsMessage(tool: StructuredToolInterface) {
+  return new SystemMessage({
+    content: [{
+      type: "additional_tools",
+      role: "developer",
+      tools: [{ type: "function", ...convertToOpenAITool(tool, { strict: false }).function }],
+    }],
+  });
+}
+
+function hasAdditionalTools(messages: BaseMessage[]) {
+  return messages.some((message) => SystemMessage.isInstance(message));
+}
+
 function createOpenAiResponsesContinuationMiddleware() {
   const responseIdsByTurn = new Map<string, string>();
 
@@ -93,7 +109,7 @@ function createOpenAiResponsesContinuationMiddleware() {
       const previousResponseId =
         getPreviousResponseId(request.modelSettings) ??
         responseIdsByTurn.get(turnKey);
-      const continuationMessages = previousResponseId
+      const continuationMessages = previousResponseId && !hasAdditionalTools(request.messages)
         ? getContinuationMessages(request.messages, previousResponseId)
         : null;
 
@@ -166,11 +182,14 @@ export function createLangChainAgentSpec(params: {
     chatOpenAiOptions.configuration = params.clientConfiguration;
   }
 
+  const model = new ChatOpenAI(chatOpenAiOptions as any);
+
   return {
-    model: new ChatOpenAI(chatOpenAiOptions as any),
+    model,
     middleware:
       params.purpose === "primary" && supportsResponseContinuation
         ? [createOpenAiResponsesContinuationMiddleware()]
         : [],
+    ...(model.profile.midConversationTools ? { midConversationToolMessage: additionalToolsMessage } : {}),
   };
 }
