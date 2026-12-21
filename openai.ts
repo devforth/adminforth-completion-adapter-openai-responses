@@ -54,6 +54,7 @@ type ReasoningConfig = ResponseCreateBody["reasoning"];
 export type UsedTokens = {
   input_uncached: number;
   input_cached: number;
+  input_cache_write: number;
   output: number;
 };
 
@@ -101,10 +102,12 @@ function extractUsedTokens(data: OpenAIResponsesSuccess): UsedTokens | undefined
   }
 
   const inputCached = usage.input_tokens_details?.cached_tokens ?? 0;
+  const inputCacheWrite = usage.input_tokens_details?.cache_write_tokens ?? 0;
 
   return {
-    input_uncached: Math.max((usage.input_tokens ?? 0) - inputCached, 0),
+    input_uncached: Math.max((usage.input_tokens ?? 0) - inputCached - inputCacheWrite, 0),
     input_cached: inputCached,
+    input_cache_write: inputCacheWrite,
     output: usage.output_tokens ?? 0,
   };
 }
@@ -116,10 +119,12 @@ function extractChatUsedTokens(data: OpenAIChatSuccess): UsedTokens | undefined 
   }
 
   const inputCached = usage.prompt_tokens_details?.cached_tokens ?? 0;
+  const inputCacheWrite = usage.prompt_tokens_details?.cache_write_tokens ?? 0;
 
   return {
-    input_uncached: Math.max((usage.prompt_tokens ?? 0) - inputCached, 0),
+    input_uncached: Math.max((usage.prompt_tokens ?? 0) - inputCached - inputCacheWrite, 0),
     input_cached: inputCached,
+    input_cache_write: inputCacheWrite,
     output: usage.completion_tokens ?? 0,
   };
 }
