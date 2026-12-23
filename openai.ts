@@ -209,6 +209,10 @@ async function handleCompletedResponse(params: {
 }): Promise<CompletionResult> {
   const usedTokens = extractUsedTokens(params.response);
 
+  if (params.response.status === "failed") {
+    return { error: params.response.error?.message || "Response failed", used_tokens: usedTokens };
+  }
+
   const toolCallResult = await resolveToolCallResult({
     response: params.response,
     tools: params.tools,
