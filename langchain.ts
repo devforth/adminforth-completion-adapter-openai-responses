@@ -152,6 +152,9 @@ export function createLangChainAgentSpec(params: {
     params.options.extraRequestBodyParameters || {};
   const { reasoning, ...modelKwargs } = extraRequestBodyParameters;
   const normalizedModelKwargs = { ...modelKwargs };
+  // with store: false OpenAI keeps no response to continue from, so every call
+  // sends the whole conversation, with the reasoning encrypted
+  const isStateless = !params.useCompletionApi && modelKwargs.store === false;
 
   const chatOpenAiOptions: Record<string, unknown> = {
     model: params.options.model || DEFAULT_MODEL,
@@ -169,12 +172,13 @@ export function createLangChainAgentSpec(params: {
       includeSummary: !params.useCompletionApi,
     }),
     modelKwargs: normalizedModelKwargs,
+    zdrEnabled: isStateless,
   };
 
   chatOpenAiOptions.useResponsesApi = !params.useCompletionApi;
 
   let supportsResponseContinuation = true;
-  if (params.useCompletionApi) {
+  if (params.useCompletionApi || isStateless) {
     supportsResponseContinuation = false;
   }
 

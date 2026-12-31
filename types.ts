@@ -42,6 +42,9 @@ export interface AdapterOptions {
 
   /**
    * Additional request body parameters to include in the API request.
+   *
+   * An OpenAI organization with Zero Data Retention needs `store: false` here to
+   * use the adapter in the Agent plugin.
    */
   extraRequestBodyParameters?: AdapterExtraRequestBodyParameters;
 

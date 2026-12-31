@@ -83,6 +83,19 @@ function extractOutputText(data: OpenAIResponsesSuccess): string {
   return data.output_text || "";
 }
 
+function extractRefusal(data: OpenAIResponsesSuccess): string | undefined {
+  for (const item of data.output ?? []) {
+    if (item.type !== "message") continue;
+    for (const part of item.content ?? []) {
+      if (part.type === "refusal") {
+        return part.refusal || "The model refused to answer";
+      }
+    }
+  }
+
+  return undefined;
+}
+
 function extractFunctionCall(
   data: OpenAIResponsesSuccess,
 ): OpenAIFunctionCall | undefined {
@@ -222,7 +235,9 @@ async function handleCompletedResponse(params: {
     return toolCallResult;
   }
 
+  const refusal = extractRefusal(params.response);
   return {
+    ...(refusal ? { error: refusal } : {}),
     content: extractOutputText(params.response),
     finishReason: params.response.incomplete_details?.reason
       ? params.response.incomplete_details.reason
@@ -538,7 +553,9 @@ export class OpenAIResponsesService {
         }
       }
 
+      const refusal = completedResponse && extractRefusal(completedResponse);
       return {
+        ...(refusal ? { error: refusal } : {}),
         content: fullContent || undefined,
         finishReason,
         responseId: completedResponse?.id,
@@ -581,6 +598,7 @@ export class OpenAIResponsesService {
     });
 
     let fullContent = "";
+    let refusal = "";
     let finishReason: string | undefined;
     let usedTokens: UsedTokens | undefined;
     let toolCall: OpenAIChatToolCall | undefined;
@@ -604,7 +622,9 @@ export class OpenAIResponsesService {
           return toolCallResult;
         }
 
+        const refusal = choice?.message.refusal;
         return {
+          ...(refusal ? { error: refusal } : {}),
           content: getChatContent(data),
           finishReason: choice?.finish_reason,
           used_tokens: usedTokens,
@@ -640,6 +660,8 @@ export class OpenAIResponsesService {
         }
 
         finishReason = choice.finish_reason || finishReason;
+
+        refusal += choice.delta.refusal || "";
 
         const delta = choice.delta.content || "";
         if (delta) {
@@ -690,6 +712,7 @@ export class OpenAIResponsesService {
       }
 
       return {
+        ...(refusal ? { error: refusal } : {}),
         content: fullContent || undefined,
         finishReason,
         used_tokens: usedTokens,
