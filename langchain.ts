@@ -152,6 +152,11 @@ export function createLangChainAgentSpec(params: {
     params.options.extraRequestBodyParameters || {};
   const { reasoning, ...modelKwargs } = extraRequestBodyParameters;
   const normalizedModelKwargs = { ...modelKwargs };
+  // in modelKwargs the extra tools would replace the tools of the agent
+  const extraTools = params.useCompletionApi ? undefined : modelKwargs.tools;
+  if (extraTools) {
+    delete normalizedModelKwargs.tools;
+  }
   // with store: false OpenAI keeps no response to continue from, so every call
   // sends the whole conversation, with the reasoning encrypted
   const isStateless = !params.useCompletionApi && modelKwargs.store === false;
@@ -187,6 +192,13 @@ export function createLangChainAgentSpec(params: {
   }
 
   const model = new ChatOpenAI(chatOpenAiOptions as any);
+
+  if (extraTools) {
+    const bindTools = model.bindTools.bind(model);
+    // bindTools knows a function only in the form of the completions API
+    const extra = extraTools.map((tool: any) => tool.type === 'function' && !tool.function ? { ...tool, function: { parameters: null, ...tool } } : tool);
+    model.bindTools = (tools, kwargs) => bindTools([...tools, ...extra], kwargs);
+  }
 
   return {
     model,

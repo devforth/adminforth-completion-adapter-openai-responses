@@ -258,6 +258,11 @@ function buildReasoningConfig(params: {
   };
 }
 
+// OpenAI refuses the reasoning settings for these models
+function isGptWithoutReasoning(model = DEFAULT_MODEL): boolean {
+  return /(^|[/:])(chatgpt-|gpt-3|gpt-4|gpt-\d+-chat)/.test(model);
+}
+
 function splitExtraRequestBodyParameters(extra: Partial<ResponseCreateBody>) {
   const { reasoning, ...bodyParameters } = extra;
 
@@ -332,7 +337,7 @@ function buildResponseBody(params: {
             type: "text",
           },
         },
-    reasoning: buildReasoningConfig({
+    reasoning: isGptWithoutReasoning(params.options.model) ? extraReasoning : buildReasoningConfig({
       reasoning: extraReasoning,
       effort: requestReasoningEffort,
     }),
@@ -368,7 +373,7 @@ function buildChatCompletionBody(params: {
     model: params.options.model || DEFAULT_MODEL,
     messages: [{ role: "user", content }],
     max_completion_tokens: requestMaxTokens,
-    reasoning_effort: requestReasoningEffort,
+    reasoning_effort: isGptWithoutReasoning(params.options.model) ? extraBodyParameters.reasoning_effort : requestReasoningEffort,
     response_format: requestOutputSchema
       ? {
           type: "json_schema",

@@ -23,7 +23,7 @@ class CompletionAdapterOpenAIResponses
 {
   options: AdapterOptions;
   private encoding: ReturnType<typeof encoding_for_model>;
-  private activeAbortController: AbortController | null = null;
+  private activeAbortControllers = new Set<AbortController>();
   private openAi: OpenAIResponsesService;
 
   constructor(options: AdapterOptions) {
@@ -51,11 +51,11 @@ class CompletionAdapterOpenAIResponses
   }
 
   abort() {
-    this.activeAbortController?.abort();
+    this.activeAbortControllers.forEach((controller) => controller.abort());
   }
 
   isGenerationInProgress() {
-    return Boolean(this.activeAbortController);
+    return this.activeAbortControllers.size > 0;
   }
 
   private getConfiguredBaseUrl() {
@@ -108,7 +108,7 @@ class CompletionAdapterOpenAIResponses
         : requestOrContent;
     const { signal: requestSignal } = request;
     const abortController = new AbortController();
-    this.activeAbortController = abortController;
+    this.activeAbortControllers.add(abortController);
     const abortFromRequestSignal = () => abortController.abort(requestSignal?.reason);
 
     if (requestSignal?.aborted) {
@@ -121,9 +121,7 @@ class CompletionAdapterOpenAIResponses
       return await this.openAi.complete(request, abortController.signal);
     } finally {
       requestSignal?.removeEventListener("abort", abortFromRequestSignal);
-      if (this.activeAbortController === abortController) {
-        this.activeAbortController = null;
-      }
+      this.activeAbortControllers.delete(abortController);
     }
   };
 }
